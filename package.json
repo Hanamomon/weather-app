@@ -1,5 +1,5 @@
 {
-  "name": "template",
+  "name": "weather-app",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Hanamomon/template.git"
+    "url": "git+https://github.com/Hanamomon/weather-app.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Hanamomon/template/issues"
+    "url": "https://github.com/Hanamomon/weather-app/issues"
   },
-  "homepage": "https://github.com/Hanamomon/template#readme",
+  "homepage": "https://github.com/Hanamomon/weather-app#readme",
   "description": "",
   "devDependencies": {
     "@eslint/js": "^9.39.1",
