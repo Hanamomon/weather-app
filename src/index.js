@@ -38,3 +38,11 @@ async function processWeatherData (weatherData) {
 }
 
 processWeatherData(getWeatherData("london")).then(data => console.log(data));
+
+const searchBar = document.querySelector("input");
+const searchBtn = document.querySelector("button");
+
+searchBtn.addEventListener("click", e => {
+    e.preventDefault();
+    processWeatherData(getWeatherData(searchBar.value));
+})
