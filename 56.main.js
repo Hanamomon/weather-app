@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkweather_app=self.webpackChunkweather_app||[]).push([[56],{675:(e,p,s)=>{e.exports=s.p+"08671197359c301482de.svg"}}]);
