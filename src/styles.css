@@ -95,3 +95,9 @@ button:active {
 #current-sunrise > div:first-child, #current-sunset > div:first-child, #current-uv > div:first-child {
     font-weight: bold;
 }
+
+#loading {
+    display: none;
+    position: absolute;
+    place-self: center;
+}

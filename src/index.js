@@ -7,7 +7,6 @@ async function getWeatherData (location, unit = "metric") {
             throw new Error(`${response.status}`);
         }
         const weatherData = await response.json();
-        console.log(weatherData);
         return weatherData;
     } catch (err) {
         if (err.message === "400") {
@@ -39,8 +38,7 @@ async function processWeatherData (weatherData) {
     return dataObj;
 }
 
-async function displayWeatherData (processedWeatherData) {
-    const processedData = await processedWeatherData;
+async function displayWeatherData (processedData) {
     if (!processedData) {
         return null;
     }
@@ -59,7 +57,6 @@ async function displayWeatherData (processedWeatherData) {
     currentDiv.textContent = processedData.temp + "°C";
     feelsLikeDiv.textContent = processedData.feelsLike + "°C";
     conditionDiv.textContent = processedData.conditions;
-    console.log(processedData.conditions.search(/[C,c]loud/) !== -1);
     if (processedData.conditions.search(/[R,r]ain/) !== -1) {
         const image = await import("./icons/rainy.svg");
         conditionIcon.src = image.default;
@@ -83,12 +80,17 @@ async function displayWeatherData (processedWeatherData) {
     uvDiv.textContent = processedData.uvIndex;
 }
 
-processWeatherData(getWeatherData("london")).then(data => console.log(data));
-
 const searchBar = document.querySelector("input");
 const searchBtn = document.querySelector("button");
+const loader = document.querySelector("#loading");
 
-searchBtn.addEventListener("click", e => {
+searchBtn.addEventListener("click", async (e) => {
     e.preventDefault();
-    displayWeatherData(processWeatherData(getWeatherData(searchBar.value)));
+    try {
+        loader.style.display = "block";
+        const data = await processWeatherData(getWeatherData(searchBar.value))
+        displayWeatherData(data);
+    } finally {
+        loader.style.display = "none";
+    }
 })
