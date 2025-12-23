@@ -1,3 +1,5 @@
+import "./styles.css";
+
 async function getWeatherData (location, unit = "metric") {
     try {
         const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=PHARSCMG9ZV4VK44296VYZQTS&unitGroup=${unit}`);
@@ -22,10 +24,10 @@ async function processWeatherData (weatherData) {
     if (!data) {
         return null;
     }
-    const {address, description, currentConditions} = data
+    const {resolvedAddress, description, currentConditions} = data
     const {conditions, temp, feelslike, uvindex, sunset, sunrise} = currentConditions;
     const dataObj = {
-        address,
+        address: resolvedAddress,
         description,
         conditions,
         temp,
@@ -88,5 +90,5 @@ const searchBtn = document.querySelector("button");
 
 searchBtn.addEventListener("click", e => {
     e.preventDefault();
-    processWeatherData(getWeatherData(searchBar.value));
+    displayWeatherData(processWeatherData(getWeatherData(searchBar.value)));
 })
